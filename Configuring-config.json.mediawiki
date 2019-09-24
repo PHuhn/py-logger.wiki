@@ -1,0 +1,116 @@
+= config.json =
+
+The configuration file defines the general functions of the py-logger application.  The file is in a JSON (JavaScript Object Notation) file format.
+
+== config.json Example ==
+
+<pre>
+{
+  "SensorConfigFile": "config.dat",
+  "OutputLogger": "Console",
+  "Nrdp": "true",
+  "Console": {},
+  "File": {
+    "Folder": ""
+  },
+  "Sql": {
+    "OdbcDriver": "SQL Server",
+    "ServerName": "192.168.0.21\\SQLExpress",
+    "Port": "55109",
+    "DbName": "Logging",
+    "User": "RaspPI",
+    "Password": "Colony-0RaspPI-0"
+  },
+  "Nagios": {
+    "Url": "http://localhost/nrdp/",
+    "Token": "u%test-token",
+    "Host": "raspberrypi",
+    "Service": "sensor-logger",
+    "State": "0",
+    "CheckType": "1"
+  }
+}
+</pre>
+
+== config.json File Format ==
+
+The JSON file format has four output sections as follows:
+
+* Console,
+* File,
+* Sql,
+* Nagios.
+
+=== config.json Console Section ===
+
+This is the debug option for logging.  This allows one to visually test the configuration.
+
+<pre>
+  "Console": {},
+</pre>
+
+The Console section has no additional properties.
+
+=== config.json File Section ===
+
+This is the file option for logging.  This allows one to have a daily flat file log of activities.
+
+<pre>
+  "File": {
+    "Folder": ""
+  },
+</pre>
+
+The File section has one properties of "Folder".  The "Folder" property contains the file system location for the flat file logs.  If the right hand side is empty then the logs will be in the current directory.  If in production, it is advised to place the logs in /var/log/py-logger folder.
+
+This is good for a single raspberry pi, but if multiple raspberry pi's are implemented, it is suggest to use the SQL option.
+
+=== config.json SQL Section ===
+
+This is the SQL option for logging.  If multiple raspberry pi's are implemented per facility, it is suggest to use the SQL option.  This option uses the pyodbc library to communicate to the database.
+
+<pre>
+  "Sql": {
+    "OdbcDriver": "SQL Server",
+    "ServerName": "192.168.0.21\\SQLExpress",
+    "Port": "55109",
+    "DbName": "Logging",
+    "User": "RaspPI",
+    "Password": "Colony-0RaspPI-0"
+  },
+</pre>
+
+{|
+!Property Name!!Description!!
+|-|OdbcDriver||Driver system name found in /etc/odbcinst.ini file||
+|-|ServerName||The location on the network to find the database||
+|-|Port||The port # to communicate to the database||
+|-|DbName||The database name on the server||
+|-|User||The user name to connect to the database||
+|-|Password||The password for the above user to connect to the database||
+|}
+
+=== config.json Nagios Section ===
+
+This is the Nagios option for logging.  This is an optional logging source, but it adds the a visual component and the ability to notify the responsible person.  Please see the NRDP parameter documentation for send_nrdp.py.
+
+<pre>
+  "Nagios": {
+    "Url": "http://localhost/nrdp/",
+    "Token": "u%test-token",
+    "Host": "raspberrypi",
+    "Service": "sensor-logger",
+    "State": "0",
+    "CheckType": "1"
+  }
+</pre>
+
+{|
+!Property Name!!Description!!
+|-|Url||The URL of the NRDP service to log the Nagios log||
+|-|Token||The token for logging found in /usr/local/nrdp/server/config.inc.php file||
+|-|Host||The host name that is displayed on the Nagios web site||
+|-|Service||This is appended to the sensor Id followed by "-", this needs to match configuration in Nagios||
+|-|State||Not used||
+|-|CheckType||The checktype is either 1 for passive or 0 for active||
+|}
