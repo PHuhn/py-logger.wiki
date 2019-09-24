@@ -114,3 +114,33 @@ This is the Nagios option for logging.  This is an optional logging source, but 
 |-|State||Not used||
 |-|CheckType||The checktype is either 1 for passive or 0 for active||
 |}
+
+==== Testing Nagios with send_warn.sh ====
+In the etc folder, is located two bash scripts for testing the Nagios configuration independent of py-logger.  After running the scripts, verify the status of execution by checking the visual Nagios '''Event Logs''', and if the service is configured for notification check the visual '''Notifications''' page.
+
+The two scripts are as follows:
+
+* send_warn.sh,
+* send_reset.sh.
+
+Example:
+<pre>
+pi@raspberrypi:~/r-pi/py-logger/etc $ ./send_warn.sh -h
+
+  Usage: send_warn.sh [options]
+  -h    this help text.
+  -r    raspberry pi host,   default value: raspberrypi
+  -s    Service name,        default value: refrig-116-sensor-logger
+
+  Example:  send_warn.sh -r r-pi01 -s refrig-service-01
+
+pi@raspberrypi:~/r-pi/py-logger/etc $ ./send_warn.sh  -s refrig-116-sensor-logger
+Host: raspberrypi, service: refrig-116-sensor-logger
+0
+pi@raspberrypi:~/r-pi/py-logger/etc $ ./send_reset.sh  -s refrig-116-sensor-logger
+Host: raspberrypi, service: refrig-116-sensor-logger
+0
+pi@raspberrypi:~/r-pi/py-logger/etc $
+</pre>
+
+Good luck...
