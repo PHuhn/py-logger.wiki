@@ -12,7 +12,7 @@
 |-|Valid Start Time||08:00:00||String||works with 'Range' type||
 |-|Valid End Time||17:00:00||String||works with 'Range' type||
 |-|Settings||close|open||String array||"|" Delimiter||
-|-|Notification||0||Integer||0/1 (0=false / 1=true)||
+|-|Notification||0||Integer||0/1 (0=false / 1=true) (if true use [https://github.com/PHuhn/RaspberryPI/tree/master/Nagios/libexec check_state_statusjson.sh] custom Nagios check script)||
 |}
 
 == config.dat Example ==
