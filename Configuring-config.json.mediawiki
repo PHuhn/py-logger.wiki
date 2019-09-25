@@ -116,7 +116,11 @@ This is the Nagios option for logging.  This is an optional logging source, but 
 |}
 
 ==== Testing Nagios with send_warn.sh ====
-In the etc folder, is located two bash scripts for testing the Nagios configuration independent of py-logger.  After running the scripts, verify the status of execution by checking the visual Nagios '''Event Logs''', and if the service is configured for notification check the visual '''Notifications''' page.
+In the etc folder, is located two bash scripts for testing the Nagios configuration independent of py-logger.  After running the scripts, verify the status of execution by checking the visual Nagios '''Event Logs''', and if the service is configured for notification check the visual '''Notifications''' page.  To view Nagios check the following:
+
+```
+http://<nagios ip address>/nagios/
+```
 
 The two scripts are as follows:
 
